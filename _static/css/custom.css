@@ -1,0 +1,408 @@
+/*
+ * DTFinance design system
+ *
+ * Academic visual identity inspired by emlyon.
+ * Centralized styling for the PyData Sphinx Theme.
+ */
+
+
+/* ==================================================
+   1. Brand design tokens
+   ================================================== */
+
+:root {
+    /* Brand colours */
+    --dtf-red: #e30613;
+    --dtf-red-dark: #b50918;
+    --dtf-navy: #001931;
+    --dtf-white: #ffffff;
+    --dtf-grey: #f5f6f8;
+    --dtf-charcoal: #1a2433;
+    --dtf-rose: #fdf0f1;
+
+    /* Layout tokens */
+    --dtf-radius: 0.35rem;
+    --dtf-sidebar-width: 16rem;
+    --dtf-scrollbar-width: 8px;
+
+    overscroll-behavior-y: none;
+}
+
+
+/* ==================================================
+   2. Typography
+   ================================================== */
+
+html {
+    --pst-font-family-base:
+        system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+
+    --pst-font-family-heading:
+        var(--pst-font-family-base);
+
+    --pst-font-family-monospace:
+        "SFMono-Regular", Consolas, "Liberation Mono",
+        Menlo, monospace;
+
+    --pst-font-size-base: 1rem;
+
+    --pst-font-size-h1: 1.75rem;
+    --pst-font-size-h2: 1.375rem;
+    --pst-font-size-h3: 1.125rem;
+    --pst-font-size-h4: 1rem;
+    --pst-font-size-h5: 1rem;
+    --pst-font-size-h6: 0.875rem;
+
+    --pst-font-weight-heading: 600;
+
+    --pst-sidebar-font-size: 0.875rem;
+    --pst-sidebar-header-font-size: 0.95rem;
+    --pst-sidebar-header-font-weight: 600;
+}
+
+
+/* ==================================================
+   3. Light theme
+   ================================================== */
+
+html[data-theme="light"] {
+    --pst-color-primary: var(--dtf-red-dark);
+    --pst-color-secondary: var(--dtf-navy);
+
+    --pst-color-background: var(--dtf-white);
+    --pst-color-on-background: var(--dtf-white);
+    --pst-color-surface: var(--dtf-grey);
+
+    --pst-color-text-base: var(--dtf-charcoal);
+    --pst-color-text-muted: #64748b;
+    --pst-color-heading: var(--dtf-navy);
+
+    /* Links: >= 4.5:1 on background and >= 3:1 against body text (WCAG 1.4.1). */
+    --pst-color-link: var(--dtf-red);
+    --pst-color-link-hover: var(--dtf-red-dark);
+
+    --pst-color-border: #e2e8f0;
+
+    /* Navigation */
+    --dtf-active-background: var(--dtf-rose);
+
+    /* Scrollbar */
+    --dtf-scrollbar-thumb: #909096;
+    --dtf-scrollbar-thumb-hover: #626269;
+}
+
+
+/* ==================================================
+   4. Dark theme
+   ================================================== */
+
+html[data-theme="dark"] {
+    --pst-color-primary: #ff8991;
+    --pst-color-secondary: #e2e8f0;
+
+    --pst-color-background: #0f172a;
+    --pst-color-on-background: #162033;
+    --pst-color-surface: #1e293b;
+
+    --pst-color-text-base: #f1f5f9;
+    --pst-color-text-muted: #a7b2c4;
+    --pst-color-heading: #f1f5f9;
+
+    /* Links: >= 4.5:1 on background and >= 3:1 against body text (WCAG 1.4.1). */
+    --pst-color-link: #ff4757;
+    --pst-color-link-hover: #ff8991;
+    /* Slightly darker table stripes keep links at >= 4.5:1 inside tables. */
+    --pst-color-table-row-zebra-low-bg: #1c2638;
+
+    --pst-color-border: #334155;
+
+    /* Navigation */
+    --dtf-active-background: #39212c;
+
+    /* Scrollbar */
+    --dtf-scrollbar-thumb: #747480;
+    --dtf-scrollbar-thumb-hover: #a0a0aa;
+}
+
+
+/* ==================================================
+   5. Header and branding
+   ================================================== */
+
+.bd-header {
+    /* Inset lines, not borders: borders would add 4px to the header and
+       make the sticky sidebars (top: header height) jump when scrolling. */
+    box-shadow:
+        inset 0 3px 0 var(--dtf-red),
+        inset 0 -1px 0 var(--pst-color-border);
+}
+
+.navbar-brand img {
+    width: auto;
+    max-height: 2.25rem;
+    border-radius: var(--dtf-radius);
+}
+
+.navbar-brand .logo__title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--pst-color-heading);
+}
+
+
+/* ==================================================
+   6. Main article
+   ================================================== */
+
+.bd-page-width {
+    max-width: 96rem;
+}
+
+.bd-main .bd-content .bd-article-container {
+    max-width: 100%;
+    min-width: 0;
+}
+
+.bd-article {
+    line-height: 1.65;
+}
+
+.bd-article h1,
+.bd-article h2,
+.bd-article h3,
+.bd-article h4 {
+    color: var(--pst-color-heading);
+}
+
+.bd-article h2 {
+    margin-top: 1.75rem;
+}
+
+.bd-article h3 {
+    margin-top: 1.25rem;
+}
+
+/* Content hyperlinks: colour at rest, underline on hover or keyboard focus.
+   Link colours are chosen to contrast 3:1 with body text (see theme tokens). */
+.bd-article a.reference {
+    text-decoration: none;
+}
+
+.bd-article a.reference:hover,
+.bd-article a.reference:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+/* Previous and next navigation */
+.prev-next-area a p.prev-next-title {
+    text-decoration: none;
+}
+
+.prev-next-area a:hover p.prev-next-title,
+.prev-next-area a:focus-visible p.prev-next-title {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+
+/* ==================================================
+   7. Sidebar layout
+   ================================================== */
+
+/* Primary sidebar */
+@media (min-width: 960px) {
+    .bd-sidebar-primary {
+        --pst-sidebar-primary-width: var(--dtf-sidebar-width);
+
+        align-self: flex-start;
+    }
+}
+
+/* Secondary sidebar */
+@media (min-width: 1200px) {
+    .bd-sidebar-secondary {
+        --pst-sidebar-secondary: var(--dtf-sidebar-width);
+    }
+}
+
+/* Shared sidebar typography */
+.bd-sidebar-primary,
+.bd-sidebar-secondary {
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+
+/* ==================================================
+   8. Primary sidebar: course navigation
+   ================================================== */
+
+.bd-links__title {
+    font-weight: 650;
+    color: var(--pst-color-heading);
+}
+
+.bd-sidebar-primary a {
+    text-decoration: none;
+    overflow-wrap: break-word;
+}
+
+.bd-sidebar-primary li.current > a {
+    color: var(--pst-color-primary);
+    font-weight: 600;
+    background: var(--dtf-active-background);
+    border-radius: var(--dtf-radius);
+}
+
+
+/* ==================================================
+   9. Scrollbar styling
+   ================================================== */
+
+/* Native scrollbar styling */
+html,
+.bd-sidebar-primary {
+    scrollbar-width: thin;
+    scrollbar-color:
+        var(--dtf-scrollbar-thumb) transparent;
+}
+
+/* Rounded scrollbar styling for Chromium and WebKit */
+@supports selector(::-webkit-scrollbar) {
+    html,
+    .bd-sidebar-primary {
+        scrollbar-width: auto;
+        scrollbar-color: auto;
+    }
+
+    html::-webkit-scrollbar,
+    .bd-sidebar-primary::-webkit-scrollbar {
+        width: var(--dtf-scrollbar-width);
+        height: var(--dtf-scrollbar-width);
+    }
+
+    html::-webkit-scrollbar-track,
+    .bd-sidebar-primary::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    html::-webkit-scrollbar-thumb,
+    .bd-sidebar-primary::-webkit-scrollbar-thumb {
+        background-color: var(--dtf-scrollbar-thumb);
+        border-radius: 999px;
+    }
+
+    html::-webkit-scrollbar-thumb:hover,
+    .bd-sidebar-primary::-webkit-scrollbar-thumb:hover {
+        background-color: var(--dtf-scrollbar-thumb-hover);
+    }
+}
+
+
+/* ==================================================
+   10. Secondary sidebar: page-level contents
+   ================================================== */
+
+.bd-sidebar-secondary {
+    background: transparent;
+}
+
+.bd-sidebar-secondary a {
+    text-decoration: none;
+    overflow-wrap: break-word;
+}
+
+.bd-sidebar-secondary a.active {
+    color: var(--pst-color-primary);
+    font-weight: 600;
+}
+
+.page-toc .onthispage {
+    font-weight: 650;
+    color: var(--pst-color-heading);
+}
+
+
+/* ==================================================
+   10.1. Secondary sidebar: sticky page contents
+   ================================================== */
+
+@media (min-width: 1200px) {
+    /* The theme already makes this sticky below the header. */
+    .bd-sidebar-secondary {
+        align-self: flex-start;
+
+        height: auto;
+        max-height: none;
+
+        overflow-x: visible;
+        overflow-y: visible;
+    }
+}
+
+
+/* ==================================================
+   11. Code, tables and mathematical content
+   ================================================== */
+
+div.highlight {
+    border: 1px solid var(--pst-color-border);
+    border-radius: var(--dtf-radius);
+}
+
+div.highlight pre {
+    padding: 1rem;
+    font-size: 0.875rem;
+    line-height: 1.6;
+}
+
+table.docutils {
+    font-size: 0.9rem;
+}
+
+div.math {
+    overflow-x: auto;
+    padding-block: 0.5rem;
+}
+
+
+/* ==================================================
+   12. Educational components
+   ================================================== */
+
+.admonition {
+    border-radius: var(--dtf-radius);
+}
+
+.sd-card {
+    border-radius: var(--dtf-radius);
+    border-color: var(--pst-color-border);
+}
+
+
+/* ==================================================
+   13. Footer
+   ================================================== */
+
+.bd-footer-content {
+    border-top: 1px solid var(--pst-color-border);
+}
+
+/* Global footer is no longer used */
+.bd-footer {
+    display: none;
+}
+
+
+/* ==================================================
+   14. Accessibility
+   ================================================== */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--pst-color-primary);
+    outline-offset: 3px;
+}
+

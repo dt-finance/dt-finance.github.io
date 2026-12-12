@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Financial Applications &#8212; Digital Tools for Finance</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=7a1de72b" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../_static/documentation_options.js?v=2caa9db7"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'concepts/numpy/financial-applications';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://dt-finance.github.io/concepts/numpy/financial-applications.html" />
+    <link rel="icon" href="../../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="pandas" href="../pandas/index.html" />
+    <link rel="prev" title="Linear Algebra" href="linear-algebra.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="Digital Tools for Finance - Home"/>
+    <img src="../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="Digital Tools for Finance - Home"/>
+  
+  
+    <p class="title logo__title">Digital Tools for Finance</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item"><nav class="bd-docs-nav bd-links"
+     aria-label="Course navigation">
+
+    <p class="bd-links__title"
+       role="heading"
+       aria-level="1">
+        Course Navigation
+    </p>
+
+    <div class="bd-toc-item navbar-nav">
+
+        <ul class="nav bd-sidenav">
+            <li class="nav-item">
+                <a class="nav-link"
+                   href="../../index.html">
+                    Home
+                </a>
+            </li>
+        </ul>
+
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../getting-started/index.html">Getting Started</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/syllabus.html">Syllabus</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/prerequisites.html">Prerequisites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/environment.html">Python Environment</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../weeks/index.html">Weekly Learning</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../weeks/week-01/index.html">1. Introduction</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-01/preparation.html">Preparation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-01/lecture.html">Lecture notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-01/worked-example.html">Worked example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-01/examples.html">Computational notebook: Introduction and Descriptive Statistics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-01/review.html">Review and self-study</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../weeks/week-02/index.html">2. Announcement Returns</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-02/preparation.html">Preparation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-02/lecture.html">Lecture notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-02/worked-example.html">Worked example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-02/examples.html">Computational notebook: Announcement Returns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-02/review.html">Review and self-study</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../weeks/week-03/index.html">3. Goodwill Impairment</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-03/preparation.html">Preparation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-03/lecture.html">Lecture notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-03/worked-example.html">Worked example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-03/examples.html">Computational notebook: Goodwill Impairment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-03/review.html">Review and self-study</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../weeks/week-04/index.html">4. Abnormal ROA</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-04/preparation.html">Preparation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-04/lecture.html">Lecture notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-04/worked-example.html">Worked example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-04/examples.html">Computational notebook: Abnormal ROA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-04/review.html">Review and self-study</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../weeks/week-05/index.html">5. Relating Variables</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-05/preparation.html">Preparation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-05/lecture.html">Lecture notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-05/worked-example.html">Worked example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-05/examples.html">Computational notebook: Relating Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-05/review.html">Review and self-study</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../weeks/week-06/index.html">6. Final Presentations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-06/preparation.html">Preparation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-06/lecture.html">Presentation guidance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-06/worked-example.html">Worked example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-06/examples.html">Computational notebook: Final Presentations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-06/review.html">Review and self-study</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../index.html">Knowledge Base</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 has-children"><a class="reference internal" href="../python/index.html">Python</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../python/fundamentals.html">Fundamentals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../python/collections.html">Collections</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../python/control-flow.html">Control Flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../python/functions.html">Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../python/debugging.html">Errors and Debugging</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="index.html">NumPy</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="arrays.html">Arrays</a></li>
+<li class="toctree-l3"><a class="reference internal" href="indexing.html">Indexing and Slicing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vectorization.html">Vectorization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="broadcasting.html">Broadcasting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="numerical-statistics.html">Numerical Statistics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="linear-algebra.html">Linear Algebra</a></li>
+<li class="toctree-l3 current active"><a aria-current="page" class="current reference internal" href="#">Financial Applications</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../pandas/index.html">pandas</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../pandas/series.html">Series</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pandas/dataframes.html">DataFrames</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pandas/data-io.html">Data Input and Output</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pandas/indexing.html">Indexing and Selection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pandas/data-cleaning.html">Data Cleaning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pandas/transformation.html">Data Transformation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pandas/aggregation.html">Grouping and Aggregation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pandas/merging.html">Merging Financial Datasets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pandas/time-series.html">Time Series</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pandas/financial-applications.html">Financial Applications</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../matplotlib/index.html">Matplotlib</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../matplotlib/fundamentals.html">Fundamentals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../matplotlib/line-plots.html">Line Plots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../matplotlib/bar-charts.html">Bar Charts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../matplotlib/distributions.html">Distributions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../matplotlib/scatter-plots.html">Scatter Plots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../matplotlib/subplots.html">Subplots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../matplotlib/styling.html">Styling and Accessibility</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../matplotlib/financial-applications.html">Financial Applications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../matplotlib/exporting.html">Exporting and Reproducibility</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../statistics/index.html">Statistics and Econometrics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../statistics/descriptive-statistics.html">Descriptive Statistics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../statistics/probability.html">Probability</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../statistics/distributions.html">Distributions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../statistics/sampling.html">Sampling and Sampling Distributions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../statistics/statistical-inference.html">Statistical Inference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../statistics/hypothesis-testing.html">Hypothesis Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../statistics/covariance-correlation.html">Covariance and Correlation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../statistics/simple-regression.html">Simple Linear Regression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../statistics/multiple-regression.html">Multiple Linear Regression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../statistics/regression-diagnostics.html">Regression Diagnostics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../statistics/robust-standard-errors.html">Robust Standard Errors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../statistics/financial-applications.html">Financial Applications</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../finance/index.html">Finance</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../finance/financial-statements.html">Financial Statements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../finance/financial-ratios.html">Financial Ratios</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../finance/time-value-of-money.html">Time Value of Money</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../finance/stock-returns.html">Stock Returns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../finance/mergers-acquisitions.html">Mergers and Acquisitions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../finance/value-creation.html">Acquisition Value Creation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../finance/event-studies.html">Event Studies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../finance/abnormal-returns.html">Abnormal Returns and CAR</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../finance/goodwill.html">Goodwill and Acquisition Accounting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../finance/goodwill-impairment.html">Goodwill Impairment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../finance/return-on-assets.html">Return on Assets (ROA)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../finance/abnormal-roa.html">Abnormal Return on Assets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../finance/benchmark-construction.html">Benchmark Construction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../finance/empirical-finance.html">Empirical Finance and Research Design</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../resources/index.html">Resources</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../resources/case-study.html">Synthetic Acquisition Case Study</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../resources/faq.html">Frequently Asked Questions</a></li>
+</ul>
+</details></li>
+</ul>
+
+
+    </div>
+
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Knowledge Base</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">NumPy</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Financial Applications</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="financial-applications">
+<h1>Financial Applications<a class="headerlink" href="#financial-applications" title="Link to this heading">#</a></h1>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading">#</a></h2>
+<p>NumPy allows us to translate mathematical
+financial models into numerical calculations.</p>
+<p>This chapter combines array operations,
+vectorization, broadcasting and descriptive
+statistics in several introductory applications.</p>
+<p>All datasets in this chapter are synthetic
+and intended for educational purposes.</p>
+</section>
+<section id="simple-price-returns">
+<h2>Simple price returns<a class="headerlink" href="#simple-price-returns" title="Link to this heading">#</a></h2>
+<p>The simple price return is</p>
+<div class="math notranslate nohighlight">
+\[r_t = \frac{P_t-P_{t-1}}{P_{t-1}}\]</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">prices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span>
+    <span class="p">[</span>
+        <span class="mf">100.0</span><span class="p">,</span>
+        <span class="mf">103.0</span><span class="p">,</span>
+        <span class="mf">101.0</span><span class="p">,</span>
+        <span class="mf">105.0</span><span class="p">,</span>
+        <span class="mf">108.0</span><span class="p">,</span>
+    <span class="p">]</span>
+<span class="p">)</span>
+
+<span class="n">returns</span> <span class="o">=</span> <span class="n">prices</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">/</span> <span class="n">prices</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">returns</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">6</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>The calculation assumes that prices are positive,
+chronologically ordered and measured consistently.</p>
+</section>
+<section id="total-returns">
+<h2>Total returns<a class="headerlink" href="#total-returns" title="Link to this heading">#</a></h2>
+<p>When an asset distributes cash dividends,
+a simplified one-period total return is</p>
+<div class="math notranslate nohighlight">
+\[r_t =
+\frac{P_t-P_{t-1}+D_t}{P_{t-1}}\]</div>
+<p>where <span class="math notranslate nohighlight">\(D_t\)</span> is the dividend per share received
+during the period.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">previous_prices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">100.0</span><span class="p">,</span> <span class="mf">105.0</span><span class="p">])</span>
+<span class="n">current_prices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">105.0</span><span class="p">,</span> <span class="mf">108.0</span><span class="p">])</span>
+<span class="n">dividends</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">])</span>
+
+<span class="n">total_returns</span> <span class="o">=</span> <span class="p">(</span><span class="n">current_prices</span> <span class="o">-</span> <span class="n">previous_prices</span> <span class="o">+</span> <span class="n">dividends</span><span class="p">)</span> <span class="o">/</span> <span class="n">previous_prices</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">total_returns</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">6</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>This example excludes taxes and transaction costs.</p>
+<p>Avoid adding dividends separately when using
+a return series that already incorporates them.</p>
+</section>
+<section id="cumulative-investment-returns">
+<h2>Cumulative investment returns<a class="headerlink" href="#cumulative-investment-returns" title="Link to this heading">#</a></h2>
+<p>The compounded return over <span class="math notranslate nohighlight">\(T\)</span> periods is</p>
+<div class="math notranslate nohighlight">
+\[R_{1:T} =
+\prod_{t=1}^{T}(1+r_t)-1\]</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">returns</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.02</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.03</span><span class="p">])</span>
+
+<span class="n">cumulative_return</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">prod</span><span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">returns</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Total return: </span><span class="si">{</span><span class="n">cumulative_return</span><span class="si">:</span><span class="s2">.4%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The total compounded return is 4.0094%.</p>
+</section>
+<section id="investment-wealth">
+<h2>Investment wealth<a class="headerlink" href="#investment-wealth" title="Link to this heading">#</a></h2>
+<p>Given an initial investment <span class="math notranslate nohighlight">\(V_0\)</span>, the wealth
+at time <span class="math notranslate nohighlight">\(t\)</span> is</p>
+<div class="math notranslate nohighlight">
+\[V_t = V_0\prod_{s=1}^{t}(1+r_s)\]</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">initial_value</span> <span class="o">=</span> <span class="mf">1000.0</span>
+
+<span class="n">returns</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.02</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.03</span><span class="p">])</span>
+
+<span class="n">wealth</span> <span class="o">=</span> <span class="n">initial_value</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cumprod</span><span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">returns</span><span class="p">)</span>
+
+<span class="n">wealth</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span>
+    <span class="p">[</span>
+        <span class="p">[</span><span class="n">initial_value</span><span class="p">],</span>
+        <span class="n">wealth</span><span class="p">,</span>
+    <span class="p">]</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">wealth</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>The investment begins at 1,000 and reaches
+approximately 1,040.09 currency units.</p>
+</section>
+<section id="maximum-drawdown">
+<h2>Maximum drawdown<a class="headerlink" href="#maximum-drawdown" title="Link to this heading">#</a></h2>
+<p>Drawdown measures the decline in investment
+wealth relative to its previous peak.</p>
+<div class="math notranslate nohighlight">
+\[M_t = \max_{0 \leq s \leq t} V_s\]</div>
+<div class="math notranslate nohighlight">
+\[DD_t = 1-\frac{V_t}{M_t}\]</div>
+<p>Maximum drawdown is</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{MDD} = \max_t DD_t\]</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">wealth</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span>
+    <span class="p">[</span>
+        <span class="mf">1000.0</span><span class="p">,</span>
+        <span class="mf">1100.0</span><span class="p">,</span>
+        <span class="mf">950.0</span><span class="p">,</span>
+        <span class="mf">1050.0</span><span class="p">,</span>
+        <span class="mf">1150.0</span><span class="p">,</span>
+    <span class="p">]</span>
+<span class="p">)</span>
+
+<span class="n">running_peak</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="o">.</span><span class="n">accumulate</span><span class="p">(</span><span class="n">wealth</span><span class="p">)</span>
+
+<span class="n">drawdowns</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">wealth</span> <span class="o">/</span> <span class="n">running_peak</span>
+
+<span class="n">maximum_drawdown</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">drawdowns</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Maximum drawdown: </span><span class="si">{</span><span class="n">maximum_drawdown</span><span class="si">:</span><span class="s2">.2%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The maximum drawdown is approximately 13.64%.</p>
+<p>This convention expresses drawdown as a
+non-negative loss magnitude.</p>
+</section>
+<section id="announcement-returns">
+<h2>Announcement returns<a class="headerlink" href="#announcement-returns" title="Link to this heading">#</a></h2>
+<p>In event study methodology, abnormal return
+is the difference between observed and
+expected return.</p>
+<div class="math notranslate nohighlight">
+\[AR_{it} = R_{it}-E(R_{it})\]</div>
+<p>Consider the simplified market-adjusted model,</p>
+<div class="math notranslate nohighlight">
+\[E(R_{it}) = R_{mt}\]</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">event_days</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
+
+<span class="n">stock_returns</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span>
+    <span class="p">[</span>
+        <span class="mf">0.010</span><span class="p">,</span>
+        <span class="o">-</span><span class="mf">0.005</span><span class="p">,</span>
+        <span class="mf">0.035</span><span class="p">,</span>
+        <span class="o">-</span><span class="mf">0.008</span><span class="p">,</span>
+        <span class="mf">0.012</span><span class="p">,</span>
+    <span class="p">]</span>
+<span class="p">)</span>
+
+<span class="n">market_returns</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span>
+    <span class="p">[</span>
+        <span class="mf">0.004</span><span class="p">,</span>
+        <span class="o">-</span><span class="mf">0.002</span><span class="p">,</span>
+        <span class="mf">0.008</span><span class="p">,</span>
+        <span class="mf">0.003</span><span class="p">,</span>
+        <span class="mf">0.006</span><span class="p">,</span>
+    <span class="p">]</span>
+<span class="p">)</span>
+
+<span class="n">abnormal_returns</span> <span class="o">=</span> <span class="n">stock_returns</span> <span class="o">-</span> <span class="n">market_returns</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">abnormal_returns</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">6</span><span class="p">))</span>
+</pre></div>
+</div>
+</section>
+<section id="cumulative-abnormal-returns">
+<h2>Cumulative abnormal returns<a class="headerlink" href="#cumulative-abnormal-returns" title="Link to this heading">#</a></h2>
+<p>The cumulative abnormal return over an
+event window is</p>
+<div class="math notranslate nohighlight">
+\[CAR_i(\tau_1,\tau_2) =
+\sum_{t=\tau_1}^{\tau_2} AR_{it}\]</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">mask</span> <span class="o">=</span> <span class="p">(</span><span class="n">event_days</span> <span class="o">&gt;=</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">event_days</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">)</span>
+
+<span class="n">car</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">abnormal_returns</span><span class="p">[</span><span class="n">mask</span><span class="p">])</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"CAR [-1, +1]: </span><span class="si">{</span><span class="n">car</span><span class="si">:</span><span class="s2">.2%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The CAR for this example is 1.30%.</p>
+<p>The cumulative abnormal return is the sum
+of abnormal returns by construction. It is not
+a compounded buy-and-hold abnormal return.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This example introduces a simplified benchmark
+for educational purposes.</p>
+<p>More advanced expected-return models, estimation
+windows and research-specific methodological
+choices will be studied in Week 2.</p>
+</div>
+</section>
+<section id="return-on-assets">
+<h2>Return on assets<a class="headerlink" href="#return-on-assets" title="Link to this heading">#</a></h2>
+<p>A common introductory definition of return
+on assets is</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{ROA}_{it} =
+\frac{\mathrm{Net\ Income}_{it}}
+{\mathrm{Average\ Total\ Assets}_{it}}\]</div>
+<p>where average total assets are calculated as</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{Average\ Assets}_{it}
+=
+\frac{\mathrm{Assets}_{i,t-1}
++\mathrm{Assets}_{it}}{2}\]</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">net_income</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">50.0</span><span class="p">,</span> <span class="mf">75.0</span><span class="p">,</span> <span class="mf">30.0</span><span class="p">])</span>
+
+<span class="n">beginning_assets</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">500.0</span><span class="p">,</span> <span class="mf">800.0</span><span class="p">,</span> <span class="mf">350.0</span><span class="p">])</span>
+<span class="n">ending_assets</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">550.0</span><span class="p">,</span> <span class="mf">850.0</span><span class="p">,</span> <span class="mf">400.0</span><span class="p">])</span>
+
+<span class="n">average_assets</span> <span class="o">=</span> <span class="p">(</span><span class="n">beginning_assets</span> <span class="o">+</span> <span class="n">ending_assets</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>
+
+<span class="n">roa</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">net_income</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+
+<span class="n">np</span><span class="o">.</span><span class="n">divide</span><span class="p">(</span>
+    <span class="n">net_income</span><span class="p">,</span>
+    <span class="n">average_assets</span><span class="p">,</span>
+    <span class="n">out</span><span class="o">=</span><span class="n">roa</span><span class="p">,</span>
+    <span class="n">where</span><span class="o">=</span><span class="n">average_assets</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">roa</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">6</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>The appropriate definition of profitability
+depends on the accounting and research context.</p>
+</section>
+<section id="abnormal-operating-performance">
+<h2>Abnormal operating performance<a class="headerlink" href="#abnormal-operating-performance" title="Link to this heading">#</a></h2>
+<p>An introductory benchmark-adjusted profitability
+measure is</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{Abnormal\ ROA}_{it}
+=
+\mathrm{ROA}_{it}
+-
+\mathrm{Benchmark\ ROA}_{it}\]</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">benchmark_roa</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.08</span><span class="p">,</span> <span class="mf">0.07</span><span class="p">,</span> <span class="mf">0.06</span><span class="p">])</span>
+
+<span class="n">abnormal_roa</span> <span class="o">=</span> <span class="n">roa</span> <span class="o">-</span> <span class="n">benchmark_roa</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">abnormal_roa</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">6</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>This example illustrates a generic benchmark
+adjustment rather than a particular published
+research methodology.</p>
+<p>Benchmark construction and matching procedures
+will be discussed in Week 4.</p>
+</section>
+<section id="reproducible-numerical-simulations">
+<h2>Reproducible numerical simulations<a class="headerlink" href="#reproducible-numerical-simulations" title="Link to this heading">#</a></h2>
+<p>Random number generators can create synthetic
+observations for demonstrating statistical ideas.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+
+<span class="n">simulated_returns</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span>
+    <span class="n">loc</span><span class="o">=</span><span class="mf">0.001</span><span class="p">,</span>
+    <span class="n">scale</span><span class="o">=</span><span class="mf">0.02</span><span class="p">,</span>
+    <span class="n">size</span><span class="o">=</span><span class="mi">250</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Mean: </span><span class="si">{</span><span class="n">simulated_returns</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.2%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Standard deviation: </span><span class="si">{</span><span class="n">simulated_returns</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="si">:</span><span class="s2">.2%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The seed makes the example reproducible within
+a consistent numerical software environment.</p>
+<p>A normal distribution is used here for teaching
+purposes. Real financial returns may exhibit
+heavy tails, asymmetry and changing volatility.</p>
+</section>
+<section id="numerical-validation">
+<h2>Numerical validation<a class="headerlink" href="#numerical-validation" title="Link to this heading">#</a></h2>
+<p>Financial implementations should be checked
+against known mathematical results.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">prices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">100.0</span><span class="p">,</span> <span class="mf">105.0</span><span class="p">,</span> <span class="mf">110.0</span><span class="p">])</span>
+
+<span class="n">returns</span> <span class="o">=</span> <span class="n">prices</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">/</span> <span class="n">prices</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span>
+
+<span class="n">compounded_return</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">prod</span><span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">returns</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
+
+<span class="n">direct_return</span> <span class="o">=</span> <span class="n">prices</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="n">prices</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span>
+
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">compounded_return</span><span class="p">,</span> <span class="n">direct_return</span><span class="p">)</span>
+
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">direct_return</span><span class="p">,</span> <span class="mf">0.10</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>These assertions verify that compounding the
+individual price returns produces the same
+result as calculating the return between the
+first and final prices.</p>
+</section>
+<section id="summary">
+<h2>Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Financial quantity</p></th>
+<th class="head"><p>NumPy implementation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Simple returns</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">prices[1:]</span> <span class="pre">/</span> <span class="pre">prices[:-1]</span> <span class="pre">-</span> <span class="pre">1</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Log returns</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">np.diff(np.log(prices))</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Compounded return</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">np.prod(1</span> <span class="pre">+</span> <span class="pre">returns)</span> <span class="pre">-</span> <span class="pre">1</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Cumulative wealth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">initial_value</span> <span class="pre">*</span> <span class="pre">np.cumprod(1</span> <span class="pre">+</span> <span class="pre">returns)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Mean return</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">np.mean(returns)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Sample volatility</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">np.std(returns,</span> <span class="pre">ddof=1)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Portfolio return</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">weights</span> <span class="pre">&#64;</span> <span class="pre">returns</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Covariance matrix</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">np.cov(returns,</span> <span class="pre">rowvar=False)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Portfolio variance</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">weights</span> <span class="pre">&#64;</span> <span class="pre">covariance</span> <span class="pre">&#64;</span> <span class="pre">weights</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Market-adjusted return</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">stock_returns</span> <span class="pre">-</span> <span class="pre">market_returns</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Cumulative abnormal return</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">np.sum(abnormal_returns)</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="practice">
+<h2>Practice<a class="headerlink" href="#practice" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>Calculate simple and logarithmic returns
+for a series of six stock prices.</p></li>
+<li><p>Calculate cumulative investment wealth.</p></li>
+<li><p>Determine the maximum drawdown.</p></li>
+<li><p>Calculate market-adjusted announcement returns.</p></li>
+<li><p>Calculate CAR over an event window.</p></li>
+<li><p>Calculate ROA for several companies.</p></li>
+<li><p>Compare each company’s ROA with an
+appropriate illustrative benchmark.</p></li>
+</ol>
+</section>
+<section id="further-reading">
+<h2>Further reading<a class="headerlink" href="#further-reading" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://numpy.org/doc/stable/">NumPy documentation</a></p></li>
+<li><p><a class="reference external" href="https://python.quantecon.org/">QuantEcon Python lectures</a></p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="linear-algebra.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Linear Algebra</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../pandas/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">pandas</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#simple-price-returns">Simple price returns</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#total-returns">Total returns</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cumulative-investment-returns">Cumulative investment returns</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#investment-wealth">Investment wealth</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#maximum-drawdown">Maximum drawdown</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#announcement-returns">Announcement returns</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cumulative-abnormal-returns">Cumulative abnormal returns</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#return-on-assets">Return on assets</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#abnormal-operating-performance">Abnormal operating performance</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reproducible-numerical-simulations">Reproducible numerical simulations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#numerical-validation">Numerical validation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#practice">Practice</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#further-reading">Further reading</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="footer-content-items footer-content__inner">
+  
+    <div class="footer-content-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Lingxiao Li.
+      <br/>
+    
+  </p>
+</div>
+  
+</div>
+
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

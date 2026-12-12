@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Synthetic Acquisition Case Study &#8212; Digital Tools for Finance</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=7a1de72b" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../_static/documentation_options.js?v=2caa9db7"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'resources/case-study';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://dt-finance.github.io/resources/case-study.html" />
+    <link rel="icon" href="../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Frequently Asked Questions" href="faq.html" />
+    <link rel="prev" title="Resources" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.png" class="logo__image only-light" alt="Digital Tools for Finance - Home"/>
+    <img src="../_static/logo.png" class="logo__image only-dark pst-js-only" alt="Digital Tools for Finance - Home"/>
+  
+  
+    <p class="title logo__title">Digital Tools for Finance</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item"><nav class="bd-docs-nav bd-links"
+     aria-label="Course navigation">
+
+    <p class="bd-links__title"
+       role="heading"
+       aria-level="1">
+        Course Navigation
+    </p>
+
+    <div class="bd-toc-item navbar-nav">
+
+        <ul class="nav bd-sidenav">
+            <li class="nav-item">
+                <a class="nav-link"
+                   href="../index.html">
+                    Home
+                </a>
+            </li>
+        </ul>
+
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../getting-started/index.html">Getting Started</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../getting-started/syllabus.html">Syllabus</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting-started/prerequisites.html">Prerequisites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting-started/environment.html">Python Environment</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../weeks/index.html">Weekly Learning</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../weeks/week-01/index.html">1. Introduction</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../weeks/week-01/preparation.html">Preparation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../weeks/week-01/lecture.html">Lecture notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../weeks/week-01/worked-example.html">Worked example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../weeks/week-01/examples.html">Computational notebook: Introduction and Descriptive Statistics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../weeks/week-01/review.html">Review and self-study</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../weeks/week-02/index.html">2. Announcement Returns</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../weeks/week-02/preparation.html">Preparation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../weeks/week-02/lecture.html">Lecture notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../weeks/week-02/worked-example.html">Worked example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../weeks/week-02/examples.html">Computational notebook: Announcement Returns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../weeks/week-02/review.html">Review and self-study</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../weeks/week-03/index.html">3. Goodwill Impairment</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../weeks/week-03/preparation.html">Preparation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../weeks/week-03/lecture.html">Lecture notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../weeks/week-03/worked-example.html">Worked example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../weeks/week-03/examples.html">Computational notebook: Goodwill Impairment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../weeks/week-03/review.html">Review and self-study</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../weeks/week-04/index.html">4. Abnormal ROA</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../weeks/week-04/preparation.html">Preparation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../weeks/week-04/lecture.html">Lecture notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../weeks/week-04/worked-example.html">Worked example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../weeks/week-04/examples.html">Computational notebook: Abnormal ROA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../weeks/week-04/review.html">Review and self-study</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../weeks/week-05/index.html">5. Relating Variables</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../weeks/week-05/preparation.html">Preparation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../weeks/week-05/lecture.html">Lecture notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../weeks/week-05/worked-example.html">Worked example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../weeks/week-05/examples.html">Computational notebook: Relating Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../weeks/week-05/review.html">Review and self-study</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../weeks/week-06/index.html">6. Final Presentations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../weeks/week-06/preparation.html">Preparation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../weeks/week-06/lecture.html">Presentation guidance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../weeks/week-06/worked-example.html">Worked example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../weeks/week-06/examples.html">Computational notebook: Final Presentations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../weeks/week-06/review.html">Review and self-study</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../concepts/index.html">Knowledge Base</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../concepts/python/index.html">Python</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/python/fundamentals.html">Fundamentals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/python/collections.html">Collections</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/python/control-flow.html">Control Flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/python/functions.html">Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/python/debugging.html">Errors and Debugging</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../concepts/numpy/index.html">NumPy</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/numpy/arrays.html">Arrays</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/numpy/indexing.html">Indexing and Slicing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/numpy/vectorization.html">Vectorization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/numpy/broadcasting.html">Broadcasting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/numpy/numerical-statistics.html">Numerical Statistics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/numpy/linear-algebra.html">Linear Algebra</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/numpy/financial-applications.html">Financial Applications</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../concepts/pandas/index.html">pandas</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/pandas/series.html">Series</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/pandas/dataframes.html">DataFrames</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/pandas/data-io.html">Data Input and Output</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/pandas/indexing.html">Indexing and Selection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/pandas/data-cleaning.html">Data Cleaning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/pandas/transformation.html">Data Transformation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/pandas/aggregation.html">Grouping and Aggregation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/pandas/merging.html">Merging Financial Datasets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/pandas/time-series.html">Time Series</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/pandas/financial-applications.html">Financial Applications</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../concepts/matplotlib/index.html">Matplotlib</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/matplotlib/fundamentals.html">Fundamentals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/matplotlib/line-plots.html">Line Plots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/matplotlib/bar-charts.html">Bar Charts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/matplotlib/distributions.html">Distributions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/matplotlib/scatter-plots.html">Scatter Plots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/matplotlib/subplots.html">Subplots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/matplotlib/styling.html">Styling and Accessibility</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/matplotlib/financial-applications.html">Financial Applications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/matplotlib/exporting.html">Exporting and Reproducibility</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../concepts/statistics/index.html">Statistics and Econometrics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/statistics/descriptive-statistics.html">Descriptive Statistics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/statistics/probability.html">Probability</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/statistics/distributions.html">Distributions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/statistics/sampling.html">Sampling and Sampling Distributions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/statistics/statistical-inference.html">Statistical Inference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/statistics/hypothesis-testing.html">Hypothesis Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/statistics/covariance-correlation.html">Covariance and Correlation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/statistics/simple-regression.html">Simple Linear Regression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/statistics/multiple-regression.html">Multiple Linear Regression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/statistics/regression-diagnostics.html">Regression Diagnostics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/statistics/robust-standard-errors.html">Robust Standard Errors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/statistics/financial-applications.html">Financial Applications</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../concepts/finance/index.html">Finance</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/finance/financial-statements.html">Financial Statements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/finance/financial-ratios.html">Financial Ratios</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/finance/time-value-of-money.html">Time Value of Money</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/finance/stock-returns.html">Stock Returns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/finance/mergers-acquisitions.html">Mergers and Acquisitions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/finance/value-creation.html">Acquisition Value Creation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/finance/event-studies.html">Event Studies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/finance/abnormal-returns.html">Abnormal Returns and CAR</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/finance/goodwill.html">Goodwill and Acquisition Accounting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/finance/goodwill-impairment.html">Goodwill Impairment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/finance/return-on-assets.html">Return on Assets (ROA)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/finance/abnormal-roa.html">Abnormal Return on Assets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/finance/benchmark-construction.html">Benchmark Construction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts/finance/empirical-finance.html">Empirical Finance and Research Design</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Resources</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Synthetic Acquisition Case Study</a></li>
+<li class="toctree-l2"><a class="reference internal" href="faq.html">Frequently Asked Questions</a></li>
+</ul>
+</details></li>
+</ul>
+
+
+    </div>
+
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Resources</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Synthetic Acquisition Case Study</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="synthetic-acquisition-case-study">
+<h1>Synthetic Acquisition Case Study<a class="headerlink" href="#synthetic-acquisition-case-study" title="Link to this heading">#</a></h1>
+<p>The six teaching weeks use a common set of seven fictional acquisitions (A–G). This reference collects the variable definitions, expected results and sample restrictions used in the worked examples and notebooks. It is not a new dataset or a replication of published results.</p>
+<section id="research-context">
+<h2>Research context<a class="headerlink" href="#research-context" title="Link to this heading">#</a></h2>
+<p>The motivating question is whether acquisition announcement returns are informative about subsequent acquisition outcomes. See Ben-David, Bhattacharya, Huang and Jacobsen (2026), <a class="reference external" href="https://doi.org/10.1111/jofi.70038">The (Missing) Relation between Acquisition Announcement Returns and Value Creation</a>.</p>
+<p>The classroom measures below are deliberately simplified. Consult the article for its actual sample, measurement choices and statistical specifications. A positive association in our fictional sample is not evidence that the paper finds a positive association.</p>
+</section>
+<section id="learning-pathway">
+<h2>Learning pathway<a class="headerlink" href="#learning-pathway" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Week</p></th>
+<th class="head"><p>Construct or analyze</p></th>
+<th class="head"><p>Foundations</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="../weeks/week-01/worked-example.html"><span class="std std-doc">1. Introduction</span></a></p></td>
+<td><p>Deal-level sample and descriptive statistics</p></td>
+<td><p><a class="reference internal" href="../concepts/pandas/dataframes.html"><span class="std std-doc">DataFrames</span></a>, <a class="reference internal" href="../concepts/statistics/descriptive-statistics.html"><span class="std std-doc">descriptive statistics</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../weeks/week-02/worked-example.html"><span class="std std-doc">2. Announcement Returns</span></a></p></td>
+<td><p>Complete-window CAR</p></td>
+<td><p><a class="reference internal" href="../concepts/finance/event-studies.html"><span class="std std-doc">Event studies</span></a>, <a class="reference internal" href="../concepts/finance/abnormal-returns.html"><span class="std std-doc">abnormal returns</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../weeks/week-03/worked-example.html"><span class="std std-doc">3. Goodwill Impairment</span></a></p></td>
+<td><p>Impairment amount and indicator</p></td>
+<td><p><a class="reference internal" href="../concepts/finance/goodwill.html"><span class="std std-doc">Goodwill</span></a>, <a class="reference internal" href="../concepts/finance/goodwill-impairment.html"><span class="std std-doc">impairment</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../weeks/week-04/worked-example.html"><span class="std std-doc">4. Abnormal ROA</span></a></p></td>
+<td><p>Benchmark-adjusted ROA change</p></td>
+<td><p><a class="reference internal" href="../concepts/finance/return-on-assets.html"><span class="std std-doc">ROA</span></a>, <a class="reference internal" href="../concepts/finance/benchmark-construction.html"><span class="std std-doc">benchmark construction</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../weeks/week-05/worked-example.html"><span class="std std-doc">5. Relating Variables</span></a></p></td>
+<td><p>Deal-level association and regression</p></td>
+<td><p><a class="reference internal" href="../concepts/pandas/merging.html"><span class="std std-doc">Merging</span></a>, <a class="reference internal" href="../concepts/statistics/simple-regression.html"><span class="std std-doc">regression</span></a>, <a class="reference internal" href="../concepts/statistics/robust-standard-errors.html"><span class="std std-doc">robust standard errors</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../weeks/week-06/worked-example.html"><span class="std std-doc">6. Final Presentations</span></a></p></td>
+<td><p>Reporting and sensitivity analysis</p></td>
+<td><p><a class="reference internal" href="../concepts/finance/empirical-finance.html"><span class="std std-doc">Empirical finance</span></a>, <a class="reference internal" href="../concepts/matplotlib/exporting.html"><span class="std std-doc">figure export</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Each week’s page, listed under <a class="reference internal" href="../weeks/index.html"><span class="std std-doc">Weekly Learning</span></a>, links to its executable notebook.</p>
+</section>
+<section id="observation-units-and-identifiers">
+<h2>Observation units and identifiers<a class="headerlink" href="#observation-units-and-identifiers" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Input table</p></th>
+<th class="head"><p>Observation unit</p></th>
+<th class="head"><p>Unique key</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Acquisition records</p></td>
+<td><p>Acquisition</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">deal_id</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Stock and market returns</p></td>
+<td><p>Acquisition trading session</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">deal_id</span></code>, <code class="docutils literal notranslate"><span class="pre">event_day</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Impairment follow-up</p></td>
+<td><p>Acquisition</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">deal_id</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Accounting panel</p></td>
+<td><p>Acquisition, focal/peer role, fiscal year</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">deal_id</span></code>, <code class="docutils literal notranslate"><span class="pre">role</span></code>, <code class="docutils literal notranslate"><span class="pre">year</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Combined analysis</p></td>
+<td><p>Acquisition</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">deal_id</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Each fictional acquirer appears once in the acquisition records. This convenience is not a general property of M&amp;A datasets. Real acquisitions can share acquirers, fiscal periods and accounting outcomes, which may affect both merging and statistical inference.</p>
+</section>
+<section id="variable-dictionary">
+<h2>Variable dictionary<a class="headerlink" href="#variable-dictionary" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Variable</p></th>
+<th class="head"><p>Definition</p></th>
+<th class="head"><p>Stored unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">deal_value_m</span></code></p></td>
+<td><p>Fictional acquisition value</p></td>
+<td><p>Millions of currency units</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">event_day</span></code></p></td>
+<td><p>Relative trading-session offset</p></td>
+<td><p>Integer; −1, 0, +1</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">stock_return</span></code>, <code class="docutils literal notranslate"><span class="pre">market_return</span></code></p></td>
+<td><p>Simple session returns</p></td>
+<td><p>Decimal</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ar</span></code></p></td>
+<td><p>Stock return minus market return</p></td>
+<td><p>Decimal</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">car</span></code></p></td>
+<td><p>Sum of all three required abnormal returns</p></td>
+<td><p>Decimal</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">impairment_m</span></code></p></td>
+<td><p>Observed goodwill impairment amount in the illustrative follow-up</p></td>
+<td><p>Millions of currency units</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">complete_followup</span></code></p></td>
+<td><p>Whether the three-year impairment follow-up is complete</p></td>
+<td><p>Boolean</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">impairment_flag</span></code></p></td>
+<td><p>Positive documented impairment: 1; verified absence: 0; otherwise missing</p></td>
+<td><p>Nullable integer</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">assets</span></code>, <code class="docutils literal notranslate"><span class="pre">net_income</span></code></p></td>
+<td><p>Fictional accounting amounts</p></td>
+<td><p>Millions of currency units</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">roa</span></code></p></td>
+<td><p>Net income divided by average total assets from consecutive years</p></td>
+<td><p>Decimal</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">adjusted</span></code></p></td>
+<td><p>Focal firm ROA minus designated peer ROA</p></td>
+<td><p>Decimal</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">adjusted_change</span></code></p></td>
+<td><p>Post-event adjusted ROA minus pre-event adjusted ROA</p></td>
+<td><p>Decimal</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">car_pct</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">car</span> <span class="pre">*</span> <span class="pre">100</span></code></p></td>
+<td><p>Percent</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">change_pp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">adjusted_change</span> <span class="pre">*</span> <span class="pre">100</span></code></p></td>
+<td><p>Percentage points</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>CAR is additive over the illustrative event window; it is not a compounded investment return. An adjusted ROA level and a change in adjusted ROA are different measures. In this example the latter is used for regression.</p>
+<section id="timing-conventions">
+<h3>Timing conventions<a class="headerlink" href="#timing-conventions" title="Link to this heading">#</a></h3>
+<p>Announcement returns use three relative trading sessions, −1 through +1. The accounting illustration assumes completion in fiscal year 2024, compares ROA in 2023 and 2025, and uses the average of current and preceding fiscal-year total assets for each denominator. The impairment indicator uses a separate three-fiscal-year follow-up horizon. These are classroom conventions, not assertions about the article’s methodology.</p>
+</section>
+</section>
+<section id="reference-results">
+<h2>Reference results<a class="headerlink" href="#reference-results" title="Link to this heading">#</a></h2>
+<p>These are intermediate values expected from Weeks 1–4. The table displays returns in percent and ROA changes in percentage points, unlike the stored decimal values.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Deal</p></th>
+<th class="head text-right"><p>Deal value (M)</p></th>
+<th class="head text-right"><p>CAR (%)</p></th>
+<th class="head text-right"><p>Impairment amount (M)</p></th>
+<th class="head text-right"><p>Impairment flag</p></th>
+<th class="head text-right"><p>Adjusted ROA change (pp)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>A</p></td>
+<td class="text-right"><p>100</p></td>
+<td class="text-right"><p>1.3</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>−1</p></td>
+</tr>
+<tr class="row-odd"><td><p>B</p></td>
+<td class="text-right"><p>120</p></td>
+<td class="text-right"><p>−2.0</p></td>
+<td class="text-right"><p>30</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>−5</p></td>
+</tr>
+<tr class="row-even"><td><p>C</p></td>
+<td class="text-right"><p>140</p></td>
+<td class="text-right"><p>4.0</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>2</p></td>
+</tr>
+<tr class="row-odd"><td><p>D</p></td>
+<td class="text-right"><p>400</p></td>
+<td class="text-right"><p>2.0</p></td>
+<td class="text-right"><p>20</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>−2</p></td>
+</tr>
+<tr class="row-even"><td><p>E</p></td>
+<td class="text-right"><p>180</p></td>
+<td class="text-right"><p>−1.0</p></td>
+<td class="text-right"><p>10</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>−2</p></td>
+</tr>
+<tr class="row-odd"><td><p>F</p></td>
+<td class="text-right"><p>220</p></td>
+<td class="text-right"><p>4.0</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>2</p></td>
+</tr>
+<tr class="row-even"><td><p>G</p></td>
+<td class="text-right"><p>Missing</p></td>
+<td class="text-right"><p>Missing</p></td>
+<td class="text-right"><p>Missing</p></td>
+<td class="text-right"><p>Missing</p></td>
+<td class="text-right"><p>Missing</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="missing-observations-and-sample-construction">
+<h3>Missing observations and sample construction<a class="headerlink" href="#missing-observations-and-sample-construction" title="Link to this heading">#</a></h3>
+<p>Deal G has unknown deal value, an unavailable +1 stock return, incomplete impairment follow-up with unknown impairment amount, and missing focal-firm 2024 assets. It stays in the master acquisition table. It cannot contribute to analyses requiring the unavailable measures. An explicit missing return is not a zero return; a missing impairment flag is not an observed absence of impairment.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Analysis</p></th>
+<th class="head"><p>Expected result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Initial acquisition count</p></td>
+<td><p>7</p></td>
+</tr>
+<tr class="row-odd"><td><p>Observed deal values</p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-even"><td><p>Mean / median deal value</p></td>
+<td><p>193.33 M / 160 M</p></td>
+</tr>
+<tr class="row-odd"><td><p>Complete announcement CAR</p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-even"><td><p>Classified impairment outcomes</p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-odd"><td><p>Observed impairment frequency</p></td>
+<td><p>3 / 6 = 50%</p></td>
+</tr>
+<tr class="row-even"><td><p>Complete adjusted ROA changes</p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-odd"><td><p>Complete CAR and adjusted ROA pairs</p></td>
+<td><p>6</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The six complete CAR–ROA pairs happen to be the same deals that have observed impairment flags in this illustration. In real work, construct the sample separately for each question rather than assuming all analyses share the same denominator.</p>
+</section>
+<section id="regression-and-interpretation">
+<h3>Regression and interpretation<a class="headerlink" href="#regression-and-interpretation" title="Link to this heading">#</a></h3>
+<p>For the <a class="reference internal" href="../weeks/week-05/worked-example.html"><span class="std std-doc">Week 5 example</span></a>, regress adjusted ROA change (percentage points) on CAR (percent), including an intercept. The reference estimates, rounded to three decimals, are:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Measure</p></th>
+<th class="head text-right"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Pearson correlation</p></td>
+<td class="text-right"><p>0.925</p></td>
+</tr>
+<tr class="row-odd"><td><p>Spearman correlation</p></td>
+<td class="text-right"><p>0.896</p></td>
+</tr>
+<tr class="row-even"><td><p>Intercept</p></td>
+<td class="text-right"><p>−2.374</p></td>
+</tr>
+<tr class="row-odd"><td><p>CAR slope</p></td>
+<td class="text-right"><p>0.993</p></td>
+</tr>
+<tr class="row-even"><td><p>HC3 standard error of CAR slope</p></td>
+<td class="text-right"><p>0.235</p></td>
+</tr>
+<tr class="row-odd"><td><p>R-squared</p></td>
+<td class="text-right"><p>0.855</p></td>
+</tr>
+<tr class="row-even"><td><p>Observations</p></td>
+<td class="text-right"><p>6</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A one-percentage-point difference in CAR is associated with a fitted 0.993-percentage-point difference in adjusted ROA change in this constructed sample. This is not a causal estimate. HC3 standard errors do not fix confounding, and the sample is too small for substantive inference.</p>
+<p>In <a class="reference internal" href="../weeks/week-06/worked-example.html"><span class="std std-doc">Week 6</span></a>, leave-one-out slopes range from 0.845 to 1.154, rounded. Each reduced sample contains five deals. These are sensitivity checks, not an external validation of the model.</p>
+</section>
+</section>
+<section id="reproducibility">
+<h2>Reproducibility<a class="headerlink" href="#reproducibility" title="Link to this heading">#</a></h2>
+<p>Use the notebook and corresponding worked example to trace each quantity to its inputs. Before comparing results, check the variable definition, unit, observation key, time window, missing-data rule and analytical sample. Each notebook is independently executable; Weeks 5 and 6 reproduce the small intermediate teaching tables rather than loading outputs from earlier notebooks. If you change an upstream example, compare downstream inputs and results as well.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Resources</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="faq.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Frequently Asked Questions</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#research-context">Research context</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#learning-pathway">Learning pathway</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#observation-units-and-identifiers">Observation units and identifiers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#variable-dictionary">Variable dictionary</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#timing-conventions">Timing conventions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reference-results">Reference results</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#missing-observations-and-sample-construction">Missing observations and sample construction</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-and-interpretation">Regression and interpretation</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reproducibility">Reproducibility</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="footer-content-items footer-content__inner">
+  
+    <div class="footer-content-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Lingxiao Li.
+      <br/>
+    
+  </p>
+</div>
+  
+</div>
+
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

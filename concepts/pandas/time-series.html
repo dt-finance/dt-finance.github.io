@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Time Series &#8212; Digital Tools for Finance</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=7a1de72b" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../_static/documentation_options.js?v=2caa9db7"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'concepts/pandas/time-series';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://dt-finance.github.io/concepts/pandas/time-series.html" />
+    <link rel="icon" href="../../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Financial Applications" href="financial-applications.html" />
+    <link rel="prev" title="Merging Financial Datasets" href="merging.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="Digital Tools for Finance - Home"/>
+    <img src="../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="Digital Tools for Finance - Home"/>
+  
+  
+    <p class="title logo__title">Digital Tools for Finance</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item"><nav class="bd-docs-nav bd-links"
+     aria-label="Course navigation">
+
+    <p class="bd-links__title"
+       role="heading"
+       aria-level="1">
+        Course Navigation
+    </p>
+
+    <div class="bd-toc-item navbar-nav">
+
+        <ul class="nav bd-sidenav">
+            <li class="nav-item">
+                <a class="nav-link"
+                   href="../../index.html">
+                    Home
+                </a>
+            </li>
+        </ul>
+
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../getting-started/index.html">Getting Started</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/syllabus.html">Syllabus</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/prerequisites.html">Prerequisites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/environment.html">Python Environment</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../weeks/index.html">Weekly Learning</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../weeks/week-01/index.html">1. Introduction</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-01/preparation.html">Preparation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-01/lecture.html">Lecture notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-01/worked-example.html">Worked example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-01/examples.html">Computational notebook: Introduction and Descriptive Statistics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-01/review.html">Review and self-study</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../weeks/week-02/index.html">2. Announcement Returns</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-02/preparation.html">Preparation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-02/lecture.html">Lecture notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-02/worked-example.html">Worked example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-02/examples.html">Computational notebook: Announcement Returns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-02/review.html">Review and self-study</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../weeks/week-03/index.html">3. Goodwill Impairment</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-03/preparation.html">Preparation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-03/lecture.html">Lecture notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-03/worked-example.html">Worked example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-03/examples.html">Computational notebook: Goodwill Impairment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-03/review.html">Review and self-study</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../weeks/week-04/index.html">4. Abnormal ROA</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-04/preparation.html">Preparation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-04/lecture.html">Lecture notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-04/worked-example.html">Worked example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-04/examples.html">Computational notebook: Abnormal ROA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-04/review.html">Review and self-study</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../weeks/week-05/index.html">5. Relating Variables</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-05/preparation.html">Preparation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-05/lecture.html">Lecture notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-05/worked-example.html">Worked example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-05/examples.html">Computational notebook: Relating Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-05/review.html">Review and self-study</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../weeks/week-06/index.html">6. Final Presentations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-06/preparation.html">Preparation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-06/lecture.html">Presentation guidance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-06/worked-example.html">Worked example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-06/examples.html">Computational notebook: Final Presentations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../weeks/week-06/review.html">Review and self-study</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../index.html">Knowledge Base</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 has-children"><a class="reference internal" href="../python/index.html">Python</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../python/fundamentals.html">Fundamentals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../python/collections.html">Collections</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../python/control-flow.html">Control Flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../python/functions.html">Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../python/debugging.html">Errors and Debugging</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../numpy/index.html">NumPy</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../numpy/arrays.html">Arrays</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numpy/indexing.html">Indexing and Slicing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numpy/vectorization.html">Vectorization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numpy/broadcasting.html">Broadcasting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numpy/numerical-statistics.html">Numerical Statistics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numpy/linear-algebra.html">Linear Algebra</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numpy/financial-applications.html">Financial Applications</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="index.html">pandas</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="series.html">Series</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dataframes.html">DataFrames</a></li>
+<li class="toctree-l3"><a class="reference internal" href="data-io.html">Data Input and Output</a></li>
+<li class="toctree-l3"><a class="reference internal" href="indexing.html">Indexing and Selection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="data-cleaning.html">Data Cleaning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="transformation.html">Data Transformation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="aggregation.html">Grouping and Aggregation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="merging.html">Merging Financial Datasets</a></li>
+<li class="toctree-l3 current active"><a aria-current="page" class="current reference internal" href="#">Time Series</a></li>
+<li class="toctree-l3"><a class="reference internal" href="financial-applications.html">Financial Applications</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../matplotlib/index.html">Matplotlib</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../matplotlib/fundamentals.html">Fundamentals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../matplotlib/line-plots.html">Line Plots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../matplotlib/bar-charts.html">Bar Charts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../matplotlib/distributions.html">Distributions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../matplotlib/scatter-plots.html">Scatter Plots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../matplotlib/subplots.html">Subplots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../matplotlib/styling.html">Styling and Accessibility</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../matplotlib/financial-applications.html">Financial Applications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../matplotlib/exporting.html">Exporting and Reproducibility</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../statistics/index.html">Statistics and Econometrics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../statistics/descriptive-statistics.html">Descriptive Statistics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../statistics/probability.html">Probability</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../statistics/distributions.html">Distributions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../statistics/sampling.html">Sampling and Sampling Distributions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../statistics/statistical-inference.html">Statistical Inference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../statistics/hypothesis-testing.html">Hypothesis Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../statistics/covariance-correlation.html">Covariance and Correlation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../statistics/simple-regression.html">Simple Linear Regression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../statistics/multiple-regression.html">Multiple Linear Regression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../statistics/regression-diagnostics.html">Regression Diagnostics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../statistics/robust-standard-errors.html">Robust Standard Errors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../statistics/financial-applications.html">Financial Applications</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../finance/index.html">Finance</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../finance/financial-statements.html">Financial Statements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../finance/financial-ratios.html">Financial Ratios</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../finance/time-value-of-money.html">Time Value of Money</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../finance/stock-returns.html">Stock Returns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../finance/mergers-acquisitions.html">Mergers and Acquisitions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../finance/value-creation.html">Acquisition Value Creation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../finance/event-studies.html">Event Studies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../finance/abnormal-returns.html">Abnormal Returns and CAR</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../finance/goodwill.html">Goodwill and Acquisition Accounting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../finance/goodwill-impairment.html">Goodwill Impairment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../finance/return-on-assets.html">Return on Assets (ROA)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../finance/abnormal-roa.html">Abnormal Return on Assets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../finance/benchmark-construction.html">Benchmark Construction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../finance/empirical-finance.html">Empirical Finance and Research Design</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../resources/index.html">Resources</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../resources/case-study.html">Synthetic Acquisition Case Study</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../resources/faq.html">Frequently Asked Questions</a></li>
+</ul>
+</details></li>
+</ul>
+
+
+    </div>
+
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Knowledge Base</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">pandas</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Time Series</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="time-series">
+<h1>Time Series<a class="headerlink" href="#time-series" title="Link to this heading">#</a></h1>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading">#</a></h2>
+<p>A financial time series contains observations indexed by time. Dates and their ordering are fundamental to calculating returns and relating financial information across datasets.</p>
+</section>
+<section id="date-indexes-and-sorting">
+<h2>Date indexes and sorting<a class="headerlink" href="#date-indexes-and-sorting" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">prices</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span>
+    <span class="p">[</span><span class="mf">100.0</span><span class="p">,</span> <span class="mf">103.0</span><span class="p">,</span> <span class="mf">101.0</span><span class="p">,</span> <span class="mf">105.0</span><span class="p">],</span>
+    <span class="n">index</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">([</span><span class="s2">"2025-01-02"</span><span class="p">,</span> <span class="s2">"2025-01-03"</span><span class="p">,</span> <span class="s2">"2025-01-06"</span><span class="p">,</span> <span class="s2">"2025-01-07"</span><span class="p">]),</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"price"</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">sort_index</span><span class="p">()</span>
+<span class="k">assert</span> <span class="n">prices</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">is_unique</span>
+<span class="k">assert</span> <span class="n">prices</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">is_monotonic_increasing</span>
+<span class="k">assert</span> <span class="n">prices</span><span class="o">.</span><span class="n">gt</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">prices</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The dates are illustrative trading observations. A regular business-day index excludes weekends but does not automatically implement exchange holidays or trading suspensions.</p>
+</section>
+<section id="simple-and-logarithmic-returns">
+<h2>Simple and logarithmic returns<a class="headerlink" href="#simple-and-logarithmic-returns" title="Link to this heading">#</a></h2>
+<div class="math notranslate nohighlight">
+\[r_t=\frac{P_t}{P_{t-1}}-1,\qquad \ell_t=\ln(P_t)-\ln(P_{t-1}).\]</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">returns</span> <span class="o">=</span> <span class="n">prices</span><span class="o">.</span><span class="n">pct_change</span><span class="p">(</span><span class="n">fill_method</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">log_returns</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">prices</span><span class="p">)</span><span class="o">.</span><span class="n">diff</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">returns</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">pd</span><span class="o">.</span><span class="n">isna</span><span class="p">(</span><span class="n">returns</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">returns</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="mf">0.03</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">log_returns</span><span class="o">.</span><span class="n">dropna</span><span class="p">(),</span> <span class="n">np</span><span class="o">.</span><span class="n">log1p</span><span class="p">(</span><span class="n">returns</span><span class="o">.</span><span class="n">dropna</span><span class="p">()))</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">pct_change</span></code> returns fractional changes, not values multiplied by 100. No forward filling is performed. The return spans the interval between consecutive available observations; its meaning depends on the underlying price convention and trading calendar.</p>
+</section>
+<section id="compounding-and-rolling-windows">
+<h2>Compounding and rolling windows<a class="headerlink" href="#compounding-and-rolling-windows" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">wealth</span> <span class="o">=</span> <span class="mi">1000</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">returns</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span><span class="o">.</span><span class="n">cumprod</span><span class="p">(</span><span class="n">skipna</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">rolling_mean</span> <span class="o">=</span> <span class="n">returns</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">min_periods</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="n">rolling_std</span> <span class="o">=</span> <span class="n">returns</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">min_periods</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">wealth</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">rolling_mean</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">rolling_std</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">wealth</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="mi">1050</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The wealth calculation starts after the initial price; the example assumes no missing intermediate returns or dividends. <code class="docutils literal notranslate"><span class="pre">window=2</span></code> counts observations, not two calendar days. Small rolling windows illustrate computation, not reliable risk estimation.</p>
+</section>
+<section id="aligning-a-benchmark">
+<h2>Aligning a benchmark<a class="headerlink" href="#aligning-a-benchmark" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">market</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span>
+    <span class="p">[</span><span class="mf">0.01</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.005</span><span class="p">],</span> <span class="n">index</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">([</span><span class="s2">"2025-01-03"</span><span class="p">,</span> <span class="s2">"2025-01-06"</span><span class="p">]),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"market"</span>
+<span class="p">)</span>
+<span class="n">aligned</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">returns</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="s2">"stock"</span><span class="p">),</span> <span class="n">market</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">aligned</span><span class="p">[</span><span class="s2">"ar"</span><span class="p">]</span> <span class="o">=</span> <span class="n">aligned</span><span class="p">[</span><span class="s2">"stock"</span><span class="p">]</span> <span class="o">-</span> <span class="n">aligned</span><span class="p">[</span><span class="s2">"market"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">aligned</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">aligned</span><span class="p">[</span><span class="s2">"ar"</span><span class="p">]</span><span class="o">.</span><span class="n">count</span><span class="p">()</span> <span class="o">==</span> <span class="mi">2</span>
+</pre></div>
+</div>
+<p>Alignment is by date. A missing market return remains missing rather than being assumed to be zero.</p>
+</section>
+<section id="aligning-information-availability">
+<h2>Aligning information availability<a class="headerlink" href="#aligning-information-availability" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">observations</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"date"</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">([</span><span class="s2">"2025-02-01"</span><span class="p">,</span> <span class="s2">"2025-04-01"</span><span class="p">])})</span>
+<span class="n">reports</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+    <span class="p">{</span><span class="s2">"published"</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">([</span><span class="s2">"2024-12-01"</span><span class="p">,</span> <span class="s2">"2025-03-01"</span><span class="p">]),</span> <span class="s2">"assets"</span><span class="p">:</span> <span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">120</span><span class="p">]}</span>
+<span class="p">)</span>
+<span class="n">known</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">merge_asof</span><span class="p">(</span>
+    <span class="n">observations</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"date"</span><span class="p">),</span>
+    <span class="n">reports</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"published"</span><span class="p">),</span>
+    <span class="n">left_on</span><span class="o">=</span><span class="s2">"date"</span><span class="p">,</span>
+    <span class="n">right_on</span><span class="o">=</span><span class="s2">"published"</span><span class="p">,</span>
+    <span class="n">direction</span><span class="o">=</span><span class="s2">"backward"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="k">assert</span> <span class="n">known</span><span class="p">[</span><span class="s2">"assets"</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span> <span class="o">==</span> <span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">120</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>This toy example selects the most recent report available on or before each observation date for one firm. Real multi-firm datasets also need entity matching, time-zone and same-day publication rules, and possibly a maximum report age.</p>
+</section>
+<section id="practice">
+<h2>Practice<a class="headerlink" href="#practice" title="Link to this heading">#</a></h2>
+<p>Calculate stock returns from a date-indexed price series, then align a market benchmark with one missing date. Explain why filling missing prices or market returns can distort an event study.</p>
+</section>
+<section id="further-reading">
+<h2>Further reading<a class="headerlink" href="#further-reading" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://pandas.pydata.org/docs/user_guide/timeseries.html">Time series and date functionality</a></p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="merging.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Merging Financial Datasets</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="financial-applications.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Financial Applications</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#date-indexes-and-sorting">Date indexes and sorting</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#simple-and-logarithmic-returns">Simple and logarithmic returns</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compounding-and-rolling-windows">Compounding and rolling windows</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aligning-a-benchmark">Aligning a benchmark</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aligning-information-availability">Aligning information availability</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#practice">Practice</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#further-reading">Further reading</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="footer-content-items footer-content__inner">
+  
+    <div class="footer-content-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Lingxiao Li.
+      <br/>
+    
+  </p>
+</div>
+  
+</div>
+
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
